@@ -61,25 +61,27 @@ Before you begin, you must have:
   </Column>
   <Column>
     Col 2
-
-    <RequestExample>
-
-    ```rust filename
-    #[derive(Debug, sqlx::FromRow, Columns)]
-    pub struct LedgerDto {
-        pub id: i64,
-        pub name: String,
-        pub settings: Value,
-        pub last_tx_id: Option<i64>,
-        pub last_log_id: Option<i64>,
-        pub last_log_hash: Option<[u8; 32]>,
-    }
-    ```
-
-    </RequestExample>
   </Column>
 </Columns>
+
+<RequestExample>
+
+```rust filename
+#[derive(Debug, sqlx::FromRow, Columns)]
+pub struct LedgerDto {
+    pub id: i64,
+    pub name: String,
+    pub settings: Value,
+    pub last_tx_id: Option<i64>,
+    pub last_log_id: Option<i64>,
+    pub last_log_hash: Option<[u8; 32]>,
+}
+```
+
+</RequestExample>
 
 <ParamField path="param" type="string">
   This is a param field
 </ParamField>
+
+$$E = mc^2$$ or something like that, does the universe expand or nah?
