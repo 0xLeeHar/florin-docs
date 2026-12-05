@@ -56,27 +56,29 @@ Before you begin, you must have:
 <Columns cols={2}>
   <Column>
     Col 1
+
+    Some text here about writing code and making no mistakes.
   </Column>
   <Column>
     Col 2
+
+    <RequestExample>
+
+    ```rust filename
+    #[derive(Debug, sqlx::FromRow, Columns)]
+    pub struct LedgerDto {
+        pub id: i64,
+        pub name: String,
+        pub settings: Value,
+        pub last_tx_id: Option<i64>,
+        pub last_log_id: Option<i64>,
+        pub last_log_hash: Option<[u8; 32]>,
+    }
+    ```
+
+    </RequestExample>
   </Column>
 </Columns>
-
-<RequestExample>
-
-```rust filename
-#[derive(Debug, sqlx::FromRow, Columns)]
-pub struct LedgerDto {
-    pub id: i64,
-    pub name: String,
-    pub settings: Value,
-    pub last_tx_id: Option<i64>,
-    pub last_log_id: Option<i64>,
-    pub last_log_hash: Option<[u8; 32]>,
-}
-```
-
-</RequestExample>
 
 <ParamField path="param" type="string">
   This is a param field
